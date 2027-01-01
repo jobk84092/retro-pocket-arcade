@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tetris AI">
+  <title>TETRIS — AI Screensaver</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./tetris-ai.css">
+  <meta name="theme-color" content="#05070e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+</head>
+<body data-theme="neon" data-mode="ai" data-status="playing">
+  <!-- Full-viewport ambient screensaver backdrop -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+  <div class="atmosphere-horizon" aria-hidden="true"></div>
+
+  <!-- Minimal always-available corner clock (visible in screensaver mode when enabled) -->
+  <aside class="clock-overlay" id="clockOverlay" aria-label="Current time">
+    <div class="clock-time" id="clockTime">
+      <span id="clockHour">00</span><span class="clock-colon">:</span><span id="clockMinute">00</span>
+    </div>
+    <div class="clock-date" id="clockDate">FRI 01 JAN</div>
+  </aside>
+
+  <!-- Whisper score readout (fades in smoothly when controls auto-hide) -->
+  <aside class="whisper-hud" id="whisperHud" aria-live="polite">
+    <div class="whisper-item">
+      <span class="whisper-label">SCORE</span>
+      <span class="whisper-value" id="whisperScore">0</span>
+    </div>
+    <span class="whisper-sep" aria-hidden="true"></span>
+    <div class="whisper-item">
+      <span class="whisper-label">LVL</span>
+      <span class="whisper-value" id="whisperLevel">1</span>
+    </div>
+    <span class="whisper-sep" aria-hidden="true"></span>
+    <div class="whisper-item">
+      <span class="whisper-label">RUN</span>
+      <span class="whisper-value" id="whisperRun">#1</span>
+    </div>
+  </aside>
+
+  <main class="shell">
+    <!-- Top Bar (auto-hides in screensaver idle mode) -->
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <a class="arcade-back" id="arcadeBackLink" href="./arcade.html" title="Back to Retro Arcade">&larr; Arcade</a>
+        <div class="brand-mark" aria-label="Tetris AI Screensaver">
+          <span class="brand-blocks" aria-hidden="true">
+            <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>
+          </span>
+          <span class="brand-title">TETRIS</span>
+          <span class="brand-badge">AI</span>
+        </div>
+      </div>
+
+      <div class="status-pill" id="statusPill" data-state="ai" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">AI AUTO &middot; ARCADE</span>
+        <span class="status-sub" id="statusSub"></span>
+      </div>
+
+      <div class="topbar-meta" aria-hidden="true">
+        <span class="meta-chip" id="themeChip">
+          <span class="meta-dot"></span>
+          <span id="themeChipLabel">NEON</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Centered Stage -->
+    <section class="arena" aria-label="Self-playing Tetris screensaver">
+      <!-- Left Rail: Hold + Current Run -->
+      <aside class="rail rail-left" id="leftRail">
+        <div class="panel panel-hold">
+          <div class="panel-head">
+            <span class="panel-title">HOLD</span>
+            <span class="panel-tag">C</span>
+          </div>
+          <div class="preview-wrap preview-hold">
+            <canvas id="holdCanvas" aria-label="Held piece preview"></canvas>
+          </div>
+        </div>
+
+        <div class="panel panel-stats" aria-live="polite">
+          <div class="stat stat-primary">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-value" id="scoreVal">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">BEST</span>
+            <span class="stat-value stat-accent" id="bestVal">0</span>
+          </div>
+          <div class="stat-pair">
+            <div class="stat">
+              <span class="stat-label">LEVEL</span>
+              <span class="stat-value" id="levelVal">1</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">LINES</span>
+              <span class="stat-value" id="linesVal">0</span>
+            </div>
+          </div>
+          <div class="stat stat-combo" id="comboRow">
+            <span class="stat-label">COMBO</span>
+            <span class="stat-value" id="comboVal">&mdash;</span>
+          </div>
+          <div class="level-track" title="Lines to next level">
+            <div class="level-track-fill" id="levelBar"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Glowing 10x20 Board -->
+      <div class="stage">
+        <div class="board-frame" id="boardFrame" title="Double-click for Fullscreen Screensaver">
+          <div class="board-halo" aria-hidden="true"></div>
+          <canvas id="boardCanvas" aria-label="Tetris 10 by 20 board"></canvas>
+
+          <!-- Run Summary & Auto-Restart Overlay -->
+          <div class="overlay overlay-gameover" id="gameoverOverlay" hidden role="dialog" aria-modal="false" aria-labelledby="gameoverTitle">
+            <div class="overlay-card">
+              <div class="overlay-kicker" id="gameoverKicker">RUN #1 COMPLETE</div>
+              <h2 class="overlay-title" id="gameoverTitle">GAME OVER</h2>
+              <div class="new-best-pill" id="newBestPill" hidden>NEW BEST SCORE</div>
+
+              <div class="summary-grid">
+                <div class="summary-cell">
+                  <span class="summary-label">SCORE</span>
+                  <span class="summary-value" id="summaryScore">0</span>
+                </div>
+                <div class="summary-cell">
+                  <span class="summary-label">LINES</span>
+                  <span class="summary-value" id="summaryLines">0</span>
+                </div>
+                <div class="summary-cell">
+                  <span class="summary-label">LEVEL</span>
+                  <span class="summary-value" id="summaryLevel">1</span>
+                </div>
+                <div class="summary-cell">
+                  <span class="summary-label">TETRISES</span>
+                  <span class="summary-value" id="summaryTetrises">0</span>
+                </div>
+              </div>
+
+              <div class="summary-session" id="summarySession">
+                Session: <strong id="summaryTotalLines">0</strong> lines &middot; <strong id="summaryTotalTetrises">0</strong> Tetrises
+              </div>
+
+              <div class="countdown-block">
+                <span class="countdown-label" id="countdownText">Next run in 3&hellip;</span>
+                <div class="countdown-track">
+                  <div class="countdown-fill" id="countdownBar"></div>
+                </div>
+              </div>
+
+              <div class="overlay-actions">
+                <button type="button" class="overlay-btn overlay-btn-primary" id="playNowBtn">Restart Now</button>
+                <button type="button" class="overlay-btn" id="gameoverManualBtn">Play Manually</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div class="overlay overlay-pause" id="pauseOverlay" hidden role="dialog" aria-modal="false" aria-labelledby="pauseTitle">
+            <div class="overlay-card overlay-card-compact">
+              <div class="overlay-kicker">SCREENSAVER</div>
+              <h2 class="overlay-title" id="pauseTitle">PAUSED</h2>
+              <p class="overlay-sub" id="pauseSub">Press <kbd>P</kbd> or Resume to continue.</p>
+              <div class="overlay-actions">
+                <button type="button" class="overlay-btn overlay-btn-primary" id="resumeBtn">Resume</button>
+                <button type="button" class="overlay-btn" id="pauseRestartBtn">Restart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp Manual Control Pill (prominent while user is driving) -->
+        <div class="manual-banner" id="manualBanner" hidden role="status" aria-live="polite">
+          <span class="manual-dot" aria-hidden="true"></span>
+          <span class="manual-text" id="manualBannerText">MANUAL CONTROL &mdash; Press <kbd>A</kbd> to hand back to AI</span>
+          <span class="manual-countdown" id="manualCountdown"></span>
+        </div>
+      </div>
+
+      <!-- Right Rail: Next 3 + Session Totals + AI Telemetry -->
+      <aside class="rail rail-right" id="rightRail">
+        <div class="panel panel-next">
+          <div class="panel-head">
+            <span class="panel-title">NEXT</span>
+            <span class="panel-tag">3</span>
+          </div>
+          <div class="preview-wrap preview-next">
+            <canvas id="nextCanvas" aria-label="Next three pieces preview"></canvas>
+          </div>
+        </div>
+
+        <div class="panel panel-session">
+          <div class="panel-head">
+            <span class="panel-title">SESSION</span>
+            <span class="panel-tag" id="runTag">#1</span>
+          </div>
+          <div class="session-rows">
+            <div class="mini-stat">
+              <span class="mini-label">RUNS</span>
+              <span class="mini-value" id="runsVal">1</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">LINES</span>
+              <span class="mini-value" id="totalLinesVal">0</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">TETRISES</span>
+              <span class="mini-value" id="totalTetrisesVal">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-telemetry" id="telemetryPanel">
+          <div class="panel-head">
+            <span class="panel-title">AI BRAIN</span>
+            <span class="telemetry-state" id="aiStateTag">ACTIVE</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="mini-stat">
+              <span class="mini-label">MOVES</span>
+              <span class="mini-value" id="aiEvaluatedVal">0</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">EVAL</span>
+              <span class="mini-value" id="aiScoreVal">&mdash;</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">TARGET</span>
+              <span class="mini-value" id="aiTargetVal">&mdash;</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">DEPTH</span>
+              <span class="mini-value" id="aiDepthVal">2-PLY</span>
+            </div>
+          </div>
+          <div class="telemetry-meter" aria-hidden="true">
+            <div class="telemetry-meter-fill" id="aiMeterBar"></div>
+          </div>
+          <div class="telemetry-queue" id="aiQueueText" aria-hidden="true">scanning board&hellip;</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Compact Mobile Stats Strip (shown only on narrow screens) -->
+    <div class="mobile-hud" id="mobileHud" aria-live="polite">
+      <div class="mh-item"><span class="mh-l">SCORE</span><span class="mh-v" id="mScoreVal">0</span></div>
+      <div class="mh-item"><span class="mh-l">LVL</span><span class="mh-v" id="mLevelVal">1</span></div>
+      <div class="mh-item"><span class="mh-l">LINES</span><span class="mh-v" id="mLinesVal">0</span></div>
+      <div class="mh-item"><span class="mh-l">RUN</span><span class="mh-v" id="mRunVal">#1</span></div>
+      <div class="mh-item"><span class="mh-l">AI</span><span class="mh-v" id="mAiVal">0</span></div>
+    </div>
+
+    <!-- Mobile Touch Controls (shown only on touch/narrow viewports during Manual mode) -->
+    <div class="touch-controls" id="touchControls" aria-label="Touch gameplay controls">
+      <button type="button" class="touch-btn" data-action="hold" aria-label="Hold piece">HOLD</button>
+      <button type="button" class="touch-btn" data-action="left" aria-label="Move left">&larr;</button>
+      <button type="button" class="touch-btn" data-action="rotCCW" aria-label="Rotate counter-clockwise">&#8634;</button>
+      <button type="button" class="touch-btn" data-action="rotCW" aria-label="Rotate clockwise">&#8635;</button>
+      <button type="button" class="touch-btn" data-action="right" aria-label="Move right">&rarr;</button>
+      <button type="button" class="touch-btn" data-action="softDrop" aria-label="Soft drop">&darr;</button>
+      <button type="button" class="touch-btn touch-btn-accent" data-action="hardDrop" aria-label="Hard drop">&#8609;</button>
+    </div>
+
+    <!-- Floating Translucent Control Dock (auto-hides after 2.5s stillness in Auto-Play or Fullscreen) -->
+    <nav class="control-dock" id="controlDock" aria-label="Screensaver controls">
+      <a class="dock-btn dock-link" href="./arcade.html" title="Back to Retro Arcade">&larr; Arcade</a>
+
+      <span class="dock-sep" aria-hidden="true"></span>
+
+      <button type="button" class="dock-btn dock-mode" id="modeToggleBtn" title="Toggle AI Auto / Manual (A)" aria-pressed="true">
+        <span class="dock-dot" aria-hidden="true"></span>
+        <span id="modeToggleLabel">AI Auto</span>
+      </button>
+
+      <div class="speed-group" role="group" aria-label="AI speed">
+        <button type="button" class="speed-btn" data-speed="zen" id="speedZenBtn">Zen</button>
+        <button type="button" class="speed-btn is-active" data-speed="arcade" id="speedArcadeBtn">Arcade</button>
+        <button type="button" class="speed-btn" data-speed="turbo" id="speedTurboBtn">Turbo</button>
+      </div>
+
+      <span class="dock-sep" aria-hidden="true"></span>
+
+      <button type="button" class="dock-btn" id="themeBtn" title="Cycle visual theme">
+        <span class="theme-swatch" id="themeSwatch" aria-hidden="true"></span>
+        <span id="themeBtnLabel">Neon</span>
+      </button>
+
+      <button type="button" class="dock-btn dock-toggle" id="autoThemeBtn" title="Cycle theme automatically each run" aria-pressed="false">
+        <span>Auto-Theme</span>
+      </button>
+
+      <button type="button" class="dock-btn dock-toggle is-active" id="targetToggleBtn" title="Show AI target ghost outline" aria-pressed="true">
+        <span>AI Target</span>
+      </button>
+
+      <button type="button" class="dock-btn dock-toggle is-active" id="clockToggleBtn" title="Show corner digital clock" aria-pressed="true">
+        <span>Clock</span>
+      </button>
+
+      <button type="button" class="dock-btn dock-toggle" id="soundToggleBtn" title="Toggle ambient sound (M)" aria-pressed="false">
+        <span id="soundBtnLabel">Sound</span>
+      </button>
+
+      <span class="dock-sep" aria-hidden="true"></span>
+
+      <button type="button" class="dock-btn dock-icon" id="pauseBtn" title="Pause / Resume (P)" aria-label="Pause or resume">
+        <span id="pauseBtnLabel">Pause</span>
+      </button>
+
+      <button type="button" class="dock-btn dock-icon" id="restartBtn" title="Restart run (R)" aria-label="Restart">
+        <span>Restart</span>
+      </button>
+
+      <button type="button" class="dock-btn dock-icon" id="fullscreenBtn" title="Toggle Fullscreen Screensaver (F)" aria-label="Fullscreen" aria-pressed="false">
+        <span id="fullscreenBtnLabel">Fullscreen</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Classic offline scripts — zero external URLs, zero ES modules -->
+  <script src="./engine.js"></script>
+  <script src="./tetris-ai-bot.js"></script>
+  <script src="./tetris-ai-fx.js"></script>
+  <script src="./tetris-ai-app.js"></script>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.protocol==='http:')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+</body>
+</html>

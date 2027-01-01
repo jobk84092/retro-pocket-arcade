@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Retro Arcade">
+  <title>RETRO ARCADE — Offline Pocket Classics</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <style>
+    :root {
+      --bg-0: #05070e;
+      --bg-1: #0c1326;
+      --card: rgba(13, 21, 40, 0.88);
+      --border: rgba(116, 160, 255, 0.22);
+      --cyan: #00f0f0;
+      --nokia: #9bbc0f;
+      --nokia-ink: #0f380f;
+      --violet: #a855f7;
+      --text: #eef3ff;
+      --muted: #93a4c4;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, #152246 0%, var(--bg-1) 45%, var(--bg-0) 100%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      padding: 24px 16px 40px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #e0ffff, var(--cyan), #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .title-group p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .install-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 240, 240, 0.5);
+      background: rgba(0, 240, 240, 0.14);
+      color: #dffeff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .install-btn[hidden] { display: none; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 240, 240, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-neon { background: rgba(0, 240, 240, 0.15); color: var(--cyan); border: 1px solid rgba(0, 240, 240, 0.35); }
+    .badge-nokia { background: rgba(155, 188, 15, 0.2); color: #d8f26b; border: 1px solid rgba(155, 188, 15, 0.45); }
+    .preview {
+      height: 86px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    .preview-tetris {
+      background: linear-gradient(135deg, #0b142c, #181036);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: var(--cyan);
+      font-size: 1.2rem;
+      text-shadow: 0 0 14px rgba(0, 240, 240, 0.55);
+    }
+    .preview-nokia {
+      background: repeating-linear-gradient(0deg, #9bbc0f 0 3px, #92b20d 3px 4px);
+      border: 3px solid #2b3820;
+      color: var(--nokia-ink);
+      font-size: 1.05rem;
+      box-shadow: inset 0 2px 8px rgba(15, 56, 15, 0.28);
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .btn-play {
+      background: linear-gradient(135deg, #00d8d8, #3b82f6);
+      color: #04101f;
+    }
+    .btn-nokia {
+      background: var(--nokia);
+      color: var(--nokia-ink);
+    }
+    .btn-dl {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.8rem;
+      padding: 10px 11px;
+    }
+    .btn-dl:hover { border-color: rgba(0, 240, 240, 0.5); color: var(--cyan); }
+    .android-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .android-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--cyan);
+    }
+    .android-box ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .android-box code {
+      font-family: var(--font-mono);
+      background: rgba(0, 240, 240, 0.1);
+      color: #dffeff;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="title-group">
+        <h1>RETRO ARCADE</h1>
+        <p>5 offline pocket classics — built for desktop, screensaver, Android &amp; iPhone Safari.</p>
+      </div>
+      <button type="button" class="install-btn" id="installBtn" hidden>Install Web App</button>
+    </header>
+
+    <section class="grid" aria-label="Games">
+      <article class="card">
+        <span class="badge badge-neon">NEON ARCADE</span>
+        <div class="preview preview-tetris">TETRIS</div>
+        <h2>Tetris</h2>
+        <p>Full 7-bag SRS rotations, wall kicks, ghost piece, Hold slot, combos, and procedural Web Audio SFX.</p>
+        <div class="actions">
+          <a class="btn btn-play" href="./tetris.html">Play Now</a>
+          <a class="btn btn-dl" href="./tetris-standalone.html" download="tetris-offline.html" title="Save single-file offline HTML">Save HTML</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-neon">AI SCREENSAVER</span>
+        <div class="preview preview-tetris">TETRIS AI</div>
+        <h2>Tetris Screensaver</h2>
+        <p>Self-playing 2-ply + Hold AI with Zen/Arcade/Turbo speeds, 4 ambient themes, fullscreen auto-hide, corner clock, and instant manual takeover.</p>
+        <div class="actions">
+          <a class="btn btn-play" href="./tetris-ai.html">Watch / Play</a>
+          <a class="btn btn-dl" href="./tetris-screensaver-standalone.html" download="tetris-screensaver-offline.html" title="Save single-file offline HTML">Save HTML</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-nokia">NOKIA 3310 / 1100</span>
+        <div class="preview preview-nokia">SNAKE II</div>
+        <h2>Snake II</h2>
+        <p>Classic monochrome green LCD snake with Classic/Box/Maze modes, speed 1–9, bonus critters, swipe &amp; D-pad controls.</p>
+        <div class="actions">
+          <a class="btn btn-nokia" href="./snake.html">Play Now</a>
+          <a class="btn btn-dl" href="./nokia-snake-standalone.html" download="nokia-snake-offline.html" title="Save single-file offline HTML">Save HTML</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-nokia">NOKIA 3310 / 1100</span>
+        <div class="preview preview-nokia">SPACE IMPACT</div>
+        <h2>Space Impact</h2>
+        <p>Iconic Nokia side-scrolling space shooter with lasers, missiles, power-ups, 3 scrolling stages, and alien boss fights.</p>
+        <div class="actions">
+          <a class="btn btn-nokia" href="./space-impact.html">Play Now</a>
+          <a class="btn btn-dl" href="./nokia-space-impact-standalone.html" download="nokia-space-impact-offline.html" title="Save single-file offline HTML">Save HTML</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="badge badge-neon">100 GAMES + 20 LINES</span>
+        <div class="preview preview-tetris">&#9812; CHESS STUDIO</div>
+        <h2>Grandmaster Chess</h2>
+        <p>100 verified legendary games + 20 deep positional study lines with coaching notes, arrows, Pause &amp; Try-a-Move analysis, Quiz Mode, and screensaver auto-play.</p>
+        <div class="actions">
+          <a class="btn btn-play" href="./chess-study.html">Watch / Study</a>
+          <a class="btn btn-dl" href="./chess-study-standalone.html" download="grandmaster-chess-offline.html" title="Save single-file offline HTML">Save HTML</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="android-box">
+      <h3>Install Offline on iPhone &amp; Android</h3>
+      <ol>
+        <li><strong>iPhone (Safari):</strong> Open this page in <strong>Safari</strong>, wait 2 seconds for offline cache, then tap <strong>Share &rarr; Add to Home Screen</strong>. All 5 games will run offline in airplane mode!</li>
+        <li><strong>Android (Chrome):</strong> Tap <strong>Install Web App</strong> above (or <strong>&#8942; &rarr; Add to Home screen</strong>) for offline Home Screen play — or tap <strong>Save HTML</strong> on any card to keep a single offline file.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        var el = document.getElementById('lanUrl');
+        if (el && window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') {
+          el.textContent = window.location.href;
+        }
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+          });
+        }
+      }
+      var btn = document.getElementById('installBtn');
+      var deferred = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferred = e;
+        if (btn) btn.hidden = false;
+      });
+      window.addEventListener('appinstalled', function () {
+        deferred = null;
+        if (btn) btn.hidden = true;
+      });
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (!deferred) return;
+          deferred.prompt();
+          deferred.userChoice.finally(function () {
+            deferred = null;
+            btn.hidden = true;
+          });
+        });
+      }
+    }());
+  </script>
+</body>
+</html>
