@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#05070e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Retro Arcade">
-  <title>RETRO ARCADE — Offline Pocket Classics</title>
+  <title>RETRO POCKET ARCADE v2.0 — 7 Offline Classics</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -19,9 +19,11 @@
       --card: rgba(13, 21, 40, 0.88);
       --border: rgba(116, 160, 255, 0.22);
       --cyan: #00f0f0;
-      --nokia: #9bbc0f;
-      --nokia-ink: #0f380f;
-      --violet: #a855f7;
+      --lcd: #9bbc0f;
+      --lcd-ink: #0f380f;
+      --wood: #c58b4e;
+      --wood-ink: #1e1208;
+      --yellow: #eab308;
       --text: #eef3ff;
       --muted: #93a4c4;
       --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -34,12 +36,11 @@
       background: radial-gradient(circle at 50% 0%, #152246 0%, var(--bg-1) 45%, var(--bg-0) 100%);
       color: var(--text);
       font-family: var(--font-sans);
-      padding: 24px 16px 40px;
+      padding: 24px 16px 44px;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
     }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
     header {
       display: flex;
       flex-wrap: wrap;
@@ -50,12 +51,27 @@
     }
     .title-group h1 {
       margin: 0;
-      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
-      letter-spacing: 0.14em;
+      font-size: clamp(1.45rem, 3.6vw, 2.2rem);
+      letter-spacing: 0.12em;
       background: linear-gradient(90deg, #e0ffff, var(--cyan), #c084fc);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ver-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 240, 240, 0.16);
+      border: 1px solid rgba(0, 240, 240, 0.45);
+      color: #dffeff;
+      vertical-align: middle;
     }
     .title-group p {
       margin: 6px 0 0;
@@ -63,9 +79,9 @@
       font-size: 0.92rem;
     }
     .install-btn {
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-radius: 10px;
-      border: 1px solid rgba(0, 240, 240, 0.5);
+      border: 1px solid rgba(0, 240, 240, 0.55);
       background: rgba(0, 240, 240, 0.14);
       color: #dffeff;
       font-weight: 700;
@@ -76,13 +92,13 @@
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+      gap: 16px;
       margin-bottom: 24px;
     }
     .card {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -97,16 +113,18 @@
       display: inline-block;
       width: fit-content;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       padding: 3px 9px;
       border-radius: 999px;
     }
     .badge-neon { background: rgba(0, 240, 240, 0.15); color: var(--cyan); border: 1px solid rgba(0, 240, 240, 0.35); }
-    .badge-nokia { background: rgba(155, 188, 15, 0.2); color: #d8f26b; border: 1px solid rgba(155, 188, 15, 0.45); }
+    .badge-lcd { background: rgba(155, 188, 15, 0.2); color: #d8f26b; border: 1px solid rgba(155, 188, 15, 0.45); }
+    .badge-wood { background: rgba(197, 139, 78, 0.2); color: #f6cfa0; border: 1px solid rgba(197, 139, 78, 0.5); }
+    .badge-brick { background: rgba(234, 179, 8, 0.2); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.45); }
     .preview {
-      height: 86px;
+      height: 82px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -114,37 +132,51 @@
       font-family: var(--font-mono);
       font-weight: 800;
       letter-spacing: 0.1em;
+      text-align: center;
+      padding: 0 8px;
     }
-    .preview-tetris {
+    .preview-neon {
       background: linear-gradient(135deg, #0b142c, #181036);
       border: 1px solid rgba(168, 85, 247, 0.35);
       color: var(--cyan);
-      font-size: 1.2rem;
-      text-shadow: 0 0 14px rgba(0, 240, 240, 0.55);
+      font-size: 1.12rem;
+      text-shadow: 0 0 14px rgba(0, 240, 240, 0.5);
     }
-    .preview-nokia {
-      background: repeating-linear-gradient(0deg, #9bbc0f 0 3px, #92b20d 3px 4px);
-      border: 3px solid #2b3820;
-      color: var(--nokia-ink);
-      font-size: 1.05rem;
-      box-shadow: inset 0 2px 8px rgba(15, 56, 15, 0.28);
+    .preview-chess {
+      background: linear-gradient(135deg, #1b130e, #2b1d12);
+      border: 1px solid rgba(245, 184, 96, 0.4);
+      color: #f8d9a0;
+      font-size: 1.08rem;
     }
-    .card h2 {
-      margin: 0;
+    .preview-wood {
+      background: linear-gradient(135deg, #3c2110, #6b3c1c);
+      border: 1px solid rgba(235, 176, 112, 0.45);
+      color: #fde4c0;
       font-size: 1.15rem;
     }
+    .preview-lcd {
+      background: repeating-linear-gradient(0deg, #9bbc0f 0 3px, #92b20d 3px 4px);
+      border: 3px solid #2b3820;
+      color: var(--lcd-ink);
+      font-size: 1.02rem;
+      box-shadow: inset 0 2px 8px rgba(15, 56, 15, 0.28);
+    }
+    .preview-brick {
+      background: repeating-linear-gradient(0deg, #a4b58f 0 3px, #98a983 3px 4px);
+      border: 3px solid #eab308;
+      color: #111b12;
+      font-size: 1.02rem;
+      box-shadow: inset 0 2px 8px rgba(17, 27, 18, 0.28);
+    }
+    .card h2 { margin: 0; font-size: 1.12rem; }
     .card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.45;
       flex: 1;
     }
-    .actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
+    .actions { display: flex; gap: 8px; margin-top: 4px; }
     .btn {
       flex: 1;
       text-align: center;
@@ -152,44 +184,36 @@
       padding: 10px 12px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
-    .btn-play {
-      background: linear-gradient(135deg, #00d8d8, #3b82f6);
-      color: #04101f;
-    }
-    .btn-nokia {
-      background: var(--nokia);
-      color: var(--nokia-ink);
-    }
+    .btn-play { background: linear-gradient(135deg, #00d8d8, #3b82f6); color: #04101f; }
+    .btn-lcd { background: var(--lcd); color: var(--lcd-ink); }
+    .btn-wood { background: linear-gradient(135deg, #e2a45d, #b86f2d); color: var(--wood-ink); }
+    .btn-brick { background: linear-gradient(135deg, #facc15, #eab308); color: #1a1505; }
     .btn-dl {
       flex: 0 0 auto;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text);
-      font-size: 0.8rem;
-      padding: 10px 11px;
+      font-size: 0.78rem;
+      padding: 10px 10px;
     }
     .btn-dl:hover { border-color: rgba(0, 240, 240, 0.5); color: var(--cyan); }
-    .android-box {
+    .guide-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px 20px;
     }
-    .android-box h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-      color: var(--cyan);
-    }
-    .android-box ol {
+    .guide-box h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--cyan); }
+    .guide-box ol {
       margin: 0;
       padding-left: 20px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.65;
     }
-    .android-box code {
+    .guide-box code {
       font-family: var(--font-mono);
       background: rgba(0, 240, 240, 0.1);
       color: #dffeff;
@@ -202,73 +226,96 @@
   <main class="wrap">
     <header>
       <div class="title-group">
-        <h1>RETRO ARCADE</h1>
-        <p>5 offline pocket classics — built for desktop, screensaver, Android &amp; iPhone Safari.</p>
+        <h1>RETRO POCKET ARCADE <span class="ver-pill">v2.0</span></h1>
+        <p>7 zero-ads, 100% offline pocket classics — built for Android, iPhone Safari &amp; desktop.</p>
       </div>
       <button type="button" class="install-btn" id="installBtn" hidden>Install Web App</button>
     </header>
 
     <section class="grid" aria-label="Games">
       <article class="card">
-        <span class="badge badge-neon">NEON ARCADE</span>
-        <div class="preview preview-tetris">TETRIS</div>
-        <h2>Tetris</h2>
-        <p>Full 7-bag SRS rotations, wall kicks, ghost piece, Hold slot, combos, and procedural Web Audio SFX.</p>
+        <span class="badge badge-wood">NEW IN v2 · EAST AFRICAN CLASSIC</span>
+        <div class="preview preview-wood">AJUA</div>
+        <h2>Ajua</h2>
+        <p>Classic Kenyan pit-and-seed strategy with Classic &amp; Kenyan Relay multi-lap rules, 3-level alpha-beta AI, 2-player pass &amp; play, and carved hardwood boards.</p>
         <div class="actions">
-          <a class="btn btn-play" href="./tetris.html">Play Now</a>
-          <a class="btn btn-dl" href="./tetris-standalone.html" download="tetris-offline.html" title="Save single-file offline HTML">Save HTML</a>
+          <a class="btn btn-wood" href="./ajua.html">Play Now</a>
+          <a class="btn btn-dl" href="./ajua-offline.html" download="ajua-offline.html" title="Save single-file offline HTML">Save HTML</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-brick">NEW IN v2 · 9999-IN-1 HANDHELD</span>
+        <div class="preview preview-brick">BRICK RACER 9999</div>
+        <h2>Brick Racer 9999</h2>
+        <p>90s pocket LCD 3-lane formula racer with 3 modes (Classic, Turbo Dodger, Road Blaster), 4 switchable plastic shells, turbo boost, and piezo SFX.</p>
+        <div class="actions">
+          <a class="btn btn-brick" href="./brick-racer.html">Play Now</a>
+          <a class="btn btn-dl" href="./brick-racer-offline.html" download="brick-racer-offline.html" title="Save single-file offline HTML">Save HTML</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-neon">100 GAMES + 20 LINES</span>
+        <div class="preview preview-chess">&#9812; CHESS STUDIO</div>
+        <h2>Grandmaster Chess Studio</h2>
+        <p>100 verified legendary games + 20 deep positional study lines with coaching notes, tactical arrows, Pause &amp; Try-a-Move engine analysis, Quiz Mode, and screensaver auto-play.</p>
+        <div class="actions">
+          <a class="btn btn-play" href="./chess-study.html">Watch / Study</a>
+          <a class="btn btn-dl" href="./grandmaster-chess-offline.html" download="grandmaster-chess-offline.html" title="Save single-file offline HTML">Save HTML</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-neon">NEON ARCADE</span>
+        <div class="preview preview-neon">BLOCK STACK</div>
+        <h2>Block Stack</h2>
+        <p>Crisp 7-bag SRS rotations, wall kicks, ghost piece, Hold slot, combos, and procedural Web Audio SFX.</p>
+        <div class="actions">
+          <a class="btn btn-play" href="./block-stack.html">Play Now</a>
+          <a class="btn btn-dl" href="./block-stack-offline.html" download="block-stack-offline.html" title="Save single-file offline HTML">Save HTML</a>
         </div>
       </article>
 
       <article class="card">
         <span class="badge badge-neon">AI SCREENSAVER</span>
-        <div class="preview preview-tetris">TETRIS AI</div>
-        <h2>Tetris Screensaver</h2>
+        <div class="preview preview-neon">BLOCK STACK AI</div>
+        <h2>Block Stack AI Screensaver</h2>
         <p>Self-playing 2-ply + Hold AI with Zen/Arcade/Turbo speeds, 4 ambient themes, fullscreen auto-hide, corner clock, and instant manual takeover.</p>
         <div class="actions">
-          <a class="btn btn-play" href="./tetris-ai.html">Watch / Play</a>
-          <a class="btn btn-dl" href="./tetris-screensaver-standalone.html" download="tetris-screensaver-offline.html" title="Save single-file offline HTML">Save HTML</a>
+          <a class="btn btn-play" href="./block-stack-ai.html">Watch / Play</a>
+          <a class="btn btn-dl" href="./block-stack-ai-offline.html" download="block-stack-ai-offline.html" title="Save single-file offline HTML">Save HTML</a>
         </div>
       </article>
 
       <article class="card">
-        <span class="badge badge-nokia">NOKIA 3310 / 1100</span>
-        <div class="preview preview-nokia">SNAKE II</div>
-        <h2>Snake II</h2>
-        <p>Classic monochrome green LCD snake with Classic/Box/Maze modes, speed 1–9, bonus critters, swipe &amp; D-pad controls.</p>
+        <span class="badge badge-lcd">POCKET 1999 · MONO LCD</span>
+        <div class="preview preview-lcd">PIXEL SERPENT</div>
+        <h2>Pixel Serpent</h2>
+        <p>Monochrome green LCD serpent with Classic/Box/Maze modes, speed 1–9, bonus critters, swipe &amp; D-pad controls, and piezo SFX.</p>
         <div class="actions">
-          <a class="btn btn-nokia" href="./snake.html">Play Now</a>
-          <a class="btn btn-dl" href="./nokia-snake-standalone.html" download="nokia-snake-offline.html" title="Save single-file offline HTML">Save HTML</a>
+          <a class="btn btn-lcd" href="./pixel-serpent.html">Play Now</a>
+          <a class="btn btn-dl" href="./pixel-serpent-offline.html" download="pixel-serpent-offline.html" title="Save single-file offline HTML">Save HTML</a>
         </div>
       </article>
 
       <article class="card">
-        <span class="badge badge-nokia">NOKIA 3310 / 1100</span>
-        <div class="preview preview-nokia">SPACE IMPACT</div>
-        <h2>Space Impact</h2>
-        <p>Iconic Nokia side-scrolling space shooter with lasers, missiles, power-ups, 3 scrolling stages, and alien boss fights.</p>
+        <span class="badge badge-lcd">POCKET 1999 · MONO LCD</span>
+        <div class="preview preview-lcd">STAR IMPACT</div>
+        <h2>Star Impact</h2>
+        <p>Monochrome side-scrolling space shooter with lasers, missiles, power-ups, 3 scrolling stages, cavern terrain, and alien boss fights.</p>
         <div class="actions">
-          <a class="btn btn-nokia" href="./space-impact.html">Play Now</a>
-          <a class="btn btn-dl" href="./nokia-space-impact-standalone.html" download="nokia-space-impact-offline.html" title="Save single-file offline HTML">Save HTML</a>
-        </div>
-      </article>
-      <article class="card">
-        <span class="badge badge-neon">100 GAMES + 20 LINES</span>
-        <div class="preview preview-tetris">&#9812; CHESS STUDIO</div>
-        <h2>Grandmaster Chess</h2>
-        <p>100 verified legendary games + 20 deep positional study lines with coaching notes, arrows, Pause &amp; Try-a-Move analysis, Quiz Mode, and screensaver auto-play.</p>
-        <div class="actions">
-          <a class="btn btn-play" href="./chess-study.html">Watch / Study</a>
-          <a class="btn btn-dl" href="./chess-study-standalone.html" download="grandmaster-chess-offline.html" title="Save single-file offline HTML">Save HTML</a>
+          <a class="btn btn-lcd" href="./star-impact.html">Play Now</a>
+          <a class="btn btn-dl" href="./star-impact-offline.html" download="star-impact-offline.html" title="Save single-file offline HTML">Save HTML</a>
         </div>
       </article>
     </section>
 
-    <section class="android-box">
-      <h3>Install Offline on iPhone &amp; Android</h3>
+    <section class="guide-box">
+      <h3>Install Offline on Android, iPhone &amp; Desktop</h3>
       <ol>
-        <li><strong>iPhone (Safari):</strong> Open this page in <strong>Safari</strong>, wait 2 seconds for offline cache, then tap <strong>Share &rarr; Add to Home Screen</strong>. All 5 games will run offline in airplane mode!</li>
-        <li><strong>Android (Chrome):</strong> Tap <strong>Install Web App</strong> above (or <strong>&#8942; &rarr; Add to Home screen</strong>) for offline Home Screen play — or tap <strong>Save HTML</strong> on any card to keep a single offline file.</li>
+        <li><strong>Android (Chrome):</strong> Tap <strong>Install Web App</strong> above (or <strong>&#8942; &rarr; Add to Home screen</strong>) for offline Home Screen play — or tap <strong>Save HTML</strong> on any card to store a single-file offline copy.</li>
+        <li><strong>iPhone (Safari):</strong> Open this page in <strong>Safari</strong>, wait 2 seconds for offline caching, then tap <strong>Share &rarr; Add to Home Screen</strong>. All 7 games run offline in airplane mode!</li>
       </ol>
     </section>
   </main>
@@ -276,16 +323,10 @@
   <script>
     (function () {
       'use strict';
-      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-        var el = document.getElementById('lanUrl');
-        if (el && window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') {
-          el.textContent = window.location.href;
-        }
-        if ('serviceWorker' in navigator) {
-          window.addEventListener('load', function () {
-            navigator.serviceWorker.register('./sw.js').catch(function () {});
-          });
-        }
+      if ((window.location.protocol === 'http:' || window.location.protocol === 'https:') && 'serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
       }
       var btn = document.getElementById('installBtn');
       var deferred = null;

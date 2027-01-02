@@ -420,7 +420,7 @@
 
   // Sizing & HiDPI Canvas Management
   function getDpr() {
-    return Math.min(window.devicePixelRatio || 1, 2.5);
+    return Math.min(window.devicePixelRatio || 1, 2);
   }
 
   function sizeMiniCanvas(canvas, ctx) {
@@ -1030,7 +1030,7 @@
 
     if (plan) {
       const clears = plan.expectedClears || 0;
-      dom.aiTargetVal.textContent = clears >= 4 ? 'TETRIS' : (clears > 0 ? clears + 'L' : (plan.useHold ? 'HOLD' : 'STACK'));
+      dom.aiTargetVal.textContent = clears >= 4 ? 'QUAD' : (clears > 0 ? clears + 'L' : (plan.useHold ? 'HOLD' : 'STACK'));
       const meterPct = Math.max(12, Math.min(100, (evalCount || 0) * 1.4));
       dom.aiMeterBar.style.width = meterPct + '%';
 

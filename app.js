@@ -336,7 +336,7 @@
     const rect = canvas.getBoundingClientRect();
     const width = Math.max(1, Math.round(rect.width));
     const height = Math.max(1, Math.round(rect.height));
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     const targetW = Math.round(width * pixelRatio);
     const targetH = Math.round(height * pixelRatio);
     if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -447,7 +447,7 @@
       if (prevBoard) spawnRowParticles(effects.flashRows, prevBoard);
       const midRow = effects.flashRows.reduce(function (a, b) { return a + b; }, 0) / (effects.flashRows.length || 1);
       if (hasTetris) {
-        addPopup('TETRIS!', '#00f0f0', midRow);
+        addPopup('QUAD CLEAR!', '#00f0f0', midRow);
       } else if (effects.flashRows.length === 3) {
         addPopup('TRIPLE', '#c084fc', midRow);
       } else if (effects.flashRows.length === 2) {
@@ -839,7 +839,7 @@
 
     if (snap.status === 'ready') {
       dom.overlayKicker.textContent = 'NEON ARCADE';
-      dom.overlayTitle.textContent = 'TETRIS';
+      dom.overlayTitle.textContent = 'BLOCK STACK';
       dom.overlaySub.textContent = snap.highScore > 0
         ? 'High score to beat: ' + snap.highScore.toLocaleString()
         : 'Stack clean, clear four, chase the high score.';

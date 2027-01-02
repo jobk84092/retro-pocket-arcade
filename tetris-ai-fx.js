@@ -205,7 +205,7 @@
       if (Number.isFinite(nextDpr) && nextDpr > 0) {
         dpr = Math.max(1, Math.min(4, nextDpr));
       } else if (typeof window !== 'undefined' && Number(window.devicePixelRatio) > 0) {
-        dpr = Math.max(1, Math.min(4, Number(window.devicePixelRatio)));
+        dpr = Math.max(1, Math.min(2, Number(window.devicePixelRatio)));
       } else {
         dpr = 1;
       }
@@ -458,7 +458,7 @@
 
       var midRow = rowSum / count;
       if (tetris) {
-        addCallout('TETRIS!', theme.accent, Math.max(2, midRow));
+        addCallout('QUAD CLEAR!', theme.accent, Math.max(2, midRow));
       } else if (count === 3) {
         addCallout('TRIPLE', theme.pieceColors.T, Math.max(2, midRow));
       } else if (count === 2) {

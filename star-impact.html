@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Star Impact — Pocket 1999</title>
+  <link rel="stylesheet" href="./space-impact.css">
+  <meta name="theme-color" content="#05070e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+</head>
+<body data-theme="olive">
+  <div class="arcade-shell">
+    <header class="top-bar">
+      <a class="arcade-back" href="./arcade.html" aria-label="Back to Arcade">&larr; Arcade</a>
+      <div class="top-title">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>STAR IMPACT</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="mini-btn" id="btn-theme" title="LCD Backlight (T)" aria-label="Toggle LCD backlight theme">LCD</button>
+        <button type="button" class="mini-btn" id="btn-mute" title="Mute SFX (M)" aria-label="Toggle sound">SFX</button>
+      </div>
+    </header>
+
+    <main class="handset" aria-label="Pocket 1999 Star Impact handset">
+      <div class="speaker-grille" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <section class="lcd-frame">
+        <div class="lcd-header-mark" aria-hidden="true">
+          <span>1999</span>
+          <span class="lcd-status-text" id="lcd-status">OLIVE LCD</span>
+        </div>
+
+        <div class="lcd-screen" id="lcd-screen">
+          <canvas id="game-canvas" width="120" height="68" aria-label="Star Impact game screen"></canvas>
+          <div class="lcd-matrix" aria-hidden="true"></div>
+          <div class="lcd-glare" aria-hidden="true"></div>
+        </div>
+
+        <div class="softkey-bar">
+          <button type="button" class="softkey" id="btn-autofire" title="Toggle Auto-Fire (F)" aria-pressed="false">
+            <span class="led" aria-hidden="true"></span>AUTO
+          </button>
+          <button type="button" class="softkey" id="btn-pause" title="Pause (P / Esc)">PAUSE</button>
+          <button type="button" class="softkey" id="btn-restart" title="Restart (R)">RESET</button>
+        </div>
+      </section>
+
+      <section class="controls-deck" aria-label="Game controls">
+        <div class="dpad" id="dpad" role="group" aria-label="Directional pad">
+          <div class="dpad-plate" aria-hidden="true"></div>
+          <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move down">&#9660;</button>
+          <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move left">&#9664;</button>
+          <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move right">&#9654;</button>
+          <div class="dpad-hub" aria-hidden="true"></div>
+        </div>
+
+        <div class="deck-meta" aria-hidden="true">
+          <div class="meta-line"><span class="k">MOVE</span><span>Arrows / WASD / Drag</span></div>
+          <div class="meta-line"><span class="k">FIRE</span><span>Space / Z / J</span></div>
+          <div class="meta-line"><span class="k">BOMB</span><span>X / K / Shift</span></div>
+          <div class="meta-line"><span class="k">UTIL</span><span>F Auto &middot; P Pause &middot; M Mute</span></div>
+        </div>
+
+        <div class="action-pad" role="group" aria-label="Action buttons">
+          <button type="button" class="action-btn btn-missile" id="btn-missile" aria-label="Fire special missile">
+            <span class="btn-label">MSL</span>
+            <span class="ammo-badge" id="ammo-badge">3</span>
+          </button>
+          <button type="button" class="action-btn btn-fire" id="btn-fire" aria-label="Fire laser">
+            <span class="btn-label">FIRE</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="sr-only" id="live-status" aria-live="polite"></div>
+  </div>
+
+  <script src="./space-impact.js"></script>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.protocol==='http:')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+</body>
+</html>

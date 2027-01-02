@@ -2004,7 +2004,7 @@
     // Mode overlays inside the LCD
     // =========================================================================
     if (st.mode === 'title') {
-      drawTextCentered('SPACE', 17, ink, 2);
+      drawTextCentered('STAR', 17, ink, 2);
       drawTextCentered('IMPACT', 29, ink, 2);
       drawSprite(SPRITES.player, 18, 26, ink, mid, bg, false);
       drawSprite(SPRITES.swooper, 94, 24, ink, mid, bg, false);

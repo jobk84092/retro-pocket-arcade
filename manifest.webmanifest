@@ -1,7 +1,7 @@
 {
-  "name": "Retro Pocket Arcade",
+  "name": "Retro Pocket Arcade v2.0",
   "short_name": "Retro Arcade",
-  "description": "5 offline retro classics: Tetris, Self-Playing Tetris AI Screensaver, Grandmaster Chess Study (100 games + 20 positional lines), Nokia 3310 Snake II, and Space Impact.",
+  "description": "7 zero-ads, 100% offline pocket classics: Ajua, Brick Racer 9999, Grandmaster Chess Studio, Block Stack, Block Stack AI, Pixel Serpent, and Star Impact.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
