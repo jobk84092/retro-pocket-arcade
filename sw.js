@@ -1,6 +1,6 @@
 /* Offline Service Worker for Retro Pocket Arcade v2.0 */
 'use strict';
-const CACHE_NAME = 'retro-pocket-arcade-v2.0';
+const CACHE_NAME = 'retro-pocket-arcade-v2.1';
 const ASSETS = [
   "./",
   "./index.html",

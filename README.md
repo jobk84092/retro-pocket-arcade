@@ -13,3 +13,7 @@
 7. **Star Impact** — Monochrome side-scrolling space shooter with 3 stages, cavern terrain, boss battles, power-ups & piezo SFX.
 
 Open on Android Chrome or iPhone Safari and **Add to Home Screen** for permanent airplane-mode offline play.
+
+## Support (100% Optional — Games Always Free)
+
+All 7 games are free, offline, and ad-free forever. If you want to buy me a coffee (M-Pesa or card): https://paystack.shop/pay/retro-pocket-arcade

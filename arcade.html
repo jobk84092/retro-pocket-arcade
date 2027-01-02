@@ -78,6 +78,42 @@
       color: var(--muted);
       font-size: 0.92rem;
     }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .coffee-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      background: rgba(250, 204, 21, 0.12);
+      color: #fef08a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .coffee-btn:hover {
+      background: rgba(250, 204, 21, 0.22);
+      border-color: rgba(250, 204, 21, 0.85);
+    }
+    .support-note {
+      margin-top: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .support-note a {
+      color: #fde047;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .support-note a:hover { text-decoration: underline; }
     .install-btn {
       padding: 10px 16px;
       border-radius: 10px;
@@ -229,7 +265,10 @@
         <h1>RETRO POCKET ARCADE <span class="ver-pill">v2.0</span></h1>
         <p>7 zero-ads, 100% offline pocket classics — built for Android, iPhone Safari &amp; desktop.</p>
       </div>
-      <button type="button" class="install-btn" id="installBtn" hidden>Install Web App</button>
+      <div class="header-actions">
+        <a class="coffee-btn" href="https://paystack.shop/pay/retro-pocket-arcade" target="_blank" rel="noopener noreferrer" title="Optional tip — all games stay 100% free forever">&#9749; Buy Me a Coffee</a>
+        <button type="button" class="install-btn" id="installBtn" hidden>Install Web App</button>
+      </div>
     </header>
 
     <section class="grid" aria-label="Games">
@@ -317,6 +356,7 @@
         <li><strong>Android (Chrome):</strong> Tap <strong>Install Web App</strong> above (or <strong>&#8942; &rarr; Add to Home screen</strong>) for offline Home Screen play — or tap <strong>Save HTML</strong> on any card to store a single-file offline copy.</li>
         <li><strong>iPhone (Safari):</strong> Open this page in <strong>Safari</strong>, wait 2 seconds for offline caching, then tap <strong>Share &rarr; Add to Home Screen</strong>. All 7 games run offline in airplane mode!</li>
       </ol>
+      <p class="support-note">Every game here is 100% free, ad-free, and offline forever. Enjoying the nostalgia? <a href="https://paystack.shop/pay/retro-pocket-arcade" target="_blank" rel="noopener noreferrer">Buy me a coffee (optional, M-Pesa or card) &rarr;</a></p>
     </section>
   </main>
 
