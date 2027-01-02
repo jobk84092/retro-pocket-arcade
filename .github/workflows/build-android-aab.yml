@@ -27,6 +27,7 @@ jobs:
         working-directory: android-play
         run: |
           npm ci
+          npm test
           npx cap sync android
 
       - name: Configure release signing
@@ -48,7 +49,7 @@ jobs:
         working-directory: android-play/android
         run: |
           chmod +x gradlew
-          ./gradlew bundleRelease --no-daemon
+          ./gradlew testDebugUnitTest bundleRelease --no-daemon
 
       - name: Clean up signing files
         if: always()
