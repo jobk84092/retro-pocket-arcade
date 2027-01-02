@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Block Stack">
+  <title>BLOCK STACK — Neon Arcade</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-cyan" aria-hidden="true"></div>
+  <div class="ambient ambient-violet" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Block Stack Neon Arcade">
+        <a class="arcade-back" href="./arcade.html" title="Back to Retro Pocket Arcade">&larr; Arcade</a>
+        <span class="brand-blocks" aria-hidden="true">
+          <i class="b-c"></i><i class="b-m"></i><i class="b-y"></i><i class="b-g"></i>
+        </span>
+        <span class="brand-title">BLOCK STACK</span>
+      </div>
+      <div class="status-pill" id="statusPill" data-state="ready">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">READY</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn icon-btn-install" id="installBtn" title="Install as standalone web app" aria-label="Install app" hidden>
+          <span class="btn-glyph" aria-hidden="true">&#8681;</span>
+          <span class="btn-label">Install</span>
+        </button>
+        <button type="button" class="icon-btn" id="pauseBtn" title="Pause / Resume (P)" aria-label="Pause game">
+          <span class="btn-glyph" id="pauseGlyph" aria-hidden="true">&#10074;&#10074;</span>
+          <span class="btn-label" id="pauseLabel">Pause</span>
+        </button>
+        <button type="button" class="icon-btn" id="restartBtn" title="Restart (R)" aria-label="Restart game">
+          <span class="btn-glyph" aria-hidden="true">&#8635;</span>
+          <span class="btn-label">Restart</span>
+        </button>
+        <button type="button" class="icon-btn" id="muteBtn" title="Mute / Unmute (M)" aria-label="Toggle sound" aria-pressed="false">
+          <span class="btn-glyph" id="muteGlyph" aria-hidden="true">&#9835;</span>
+          <span class="btn-label" id="muteLabel">Sound</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="arcade" aria-label="Game area">
+      <!-- Left Rail: Hold + Stats + Desktop Controls -->
+      <aside class="rail rail-left">
+        <div class="panel panel-hold">
+          <div class="panel-head">
+            <span class="panel-title">HOLD</span>
+            <span class="panel-tag">C</span>
+          </div>
+          <div class="preview-wrap" id="holdWrap">
+            <canvas id="holdCanvas" aria-label="Held piece preview"></canvas>
+          </div>
+        </div>
+
+        <div class="panel panel-stats" aria-live="polite">
+          <div class="stat stat-primary">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-value" id="scoreVal">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">BEST</span>
+            <span class="stat-value stat-best" id="highScoreVal">0</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="stat-label">LEVEL</span>
+              <span class="stat-value stat-cyan" id="levelVal">1</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">LINES</span>
+              <span class="stat-value" id="linesVal">0</span>
+            </div>
+          </div>
+          <div class="stat stat-combo" id="comboBox">
+            <span class="stat-label">COMBO</span>
+            <span class="stat-value" id="comboVal">&mdash;</span>
+          </div>
+          <div class="level-track" title="Lines to next level">
+            <div class="level-track-fill" id="levelBar"></div>
+          </div>
+        </div>
+
+        <div class="panel panel-actions">
+          <button type="button" class="action-btn" id="sidePauseBtn">
+            <span id="sidePauseLabel">Pause</span>
+            <kbd>P</kbd>
+          </button>
+          <button type="button" class="action-btn" id="sideRestartBtn">
+            <span>Restart</span>
+            <kbd>R</kbd>
+          </button>
+          <button type="button" class="action-btn" id="sideMuteBtn" aria-pressed="false">
+            <span id="sideMuteLabel">Mute</span>
+            <kbd>M</kbd>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Center Stage: Main 10x20 Board -->
+      <div class="stage">
+        <div class="board-frame" id="boardFrame">
+          <canvas id="boardCanvas" aria-label="Block Stack playing field"></canvas>
+
+          <div class="overlay" id="overlay" data-mode="ready" role="dialog" aria-modal="false" aria-labelledby="overlayTitle">
+            <div class="overlay-card">
+              <div class="overlay-kicker" id="overlayKicker">NEON ARCADE</div>
+              <h1 class="overlay-title" id="overlayTitle">BLOCK STACK</h1>
+              <p class="overlay-sub" id="overlaySub">Stack clean, clear four, chase the high score.</p>
+
+              <div class="overlay-badge" id="newBestBadge" hidden>NEW HIGH SCORE</div>
+
+              <div class="overlay-stats" id="overlayStats" hidden>
+                <div><span>SCORE</span><strong id="finalScore">0</strong></div>
+                <div><span>BEST</span><strong id="finalBest">0</strong></div>
+                <div><span>LEVEL</span><strong id="finalLevel">1</strong></div>
+                <div><span>LINES</span><strong id="finalLines">0</strong></div>
+              </div>
+
+              <div class="overlay-buttons">
+                <button type="button" class="primary-btn" id="overlayPrimaryBtn">START GAME</button>
+                <button type="button" class="secondary-btn" id="overlaySecondaryBtn" hidden>RESTART</button>
+              </div>
+              <div class="overlay-hint" id="overlayHint">Press <kbd>Enter</kbd> or <kbd>Space</kbd></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Rail: Next 3 + Controls Legend -->
+      <aside class="rail rail-right">
+        <div class="panel panel-next">
+          <div class="panel-head">
+            <span class="panel-title">NEXT</span>
+            <span class="panel-tag">3</span>
+          </div>
+          <div class="preview-wrap preview-next">
+            <canvas id="nextCanvas" aria-label="Next three pieces preview"></canvas>
+          </div>
+        </div>
+
+        <div class="panel panel-controls">
+          <div class="panel-head">
+            <span class="panel-title">CONTROLS</span>
+          </div>
+          <ul class="legend">
+            <li><span class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> <span class="sep">/</span> <kbd>A</kbd><kbd>D</kbd></span><span>Move</span></li>
+            <li><span class="keys"><kbd>&uarr;</kbd> <span class="sep">/</span> <kbd>X</kbd></span><span>Rotate CW</span></li>
+            <li><span class="keys"><kbd>Z</kbd></span><span>Rotate CCW</span></li>
+            <li><span class="keys"><kbd>&darr;</kbd> <span class="sep">/</span> <kbd>S</kbd></span><span>Soft Drop</span></li>
+            <li><span class="keys"><kbd>Space</kbd></span><span>Hard Drop</span></li>
+            <li><span class="keys"><kbd>C</kbd> <span class="sep">/</span> <kbd>Shift</kbd></span><span>Hold</span></li>
+            <li><span class="keys"><kbd>P</kbd> <span class="sep">/</span> <kbd>Esc</kbd></span><span>Pause</span></li>
+            <li><span class="keys"><kbd>R</kbd></span><span>Restart</span></li>
+            <li><span class="keys"><kbd>M</kbd></span><span>Mute</span></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Compact Touch Controls (shown on narrow / touch viewports) -->
+    <nav class="touch-pad" aria-label="Touch controls">
+      <div class="touch-group touch-left">
+        <button type="button" class="touch-btn" data-action="left" aria-label="Move left">&#9664;</button>
+        <button type="button" class="touch-btn" data-action="softDrop" aria-label="Soft drop">&#9660;</button>
+        <button type="button" class="touch-btn" data-action="right" aria-label="Move right">&#9654;</button>
+      </div>
+      <div class="touch-group touch-mid">
+        <button type="button" class="touch-btn touch-wide" data-action="hold" aria-label="Hold piece">HOLD</button>
+        <button type="button" class="touch-btn touch-wide touch-accent" data-action="hardDrop" aria-label="Hard drop">DROP</button>
+      </div>
+      <div class="touch-group touch-right">
+        <button type="button" class="touch-btn" data-action="rotateCCW" aria-label="Rotate counter-clockwise">&#8634;</button>
+        <button type="button" class="touch-btn" data-action="rotateCW" aria-label="Rotate clockwise">&#8635;</button>
+      </div>
+    </nav>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.protocol==='http:')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+</body>
+</html>

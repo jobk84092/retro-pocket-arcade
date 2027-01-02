@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#d9a416">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Brick Racer 9999 · Pocket Arcade</title>
+  <link rel="stylesheet" href="./brick-racer.css">
+  <meta name="theme-color" content="#05070e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+</head>
+<body data-shell="yellow" data-mode="classic">
+  <div class="stage">
+    <main class="handheld" aria-label="Brick Racer 9999 Pocket Handheld">
+      <div class="shell-shine" aria-hidden="true"></div>
+
+      <header class="top-bar">
+        <a class="arcade-link" href="./arcade.html" aria-label="Back to Arcade">&larr; Arcade</a>
+        <div class="badge-9999" aria-hidden="true">
+          <span class="badge-main">9999</span>
+          <span class="badge-sub">IN 1</span>
+        </div>
+        <div class="shell-tag" id="shell-label" aria-live="polite">90S YELLOW</div>
+      </header>
+
+      <div class="brand-strip" aria-hidden="true">
+        <div class="speaker-slits">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-title">
+          <strong>BRICK RACER</strong>
+          <span>POCKET 9999</span>
+        </div>
+        <div class="power-led" id="power-led"></div>
+      </div>
+
+      <section class="bezel" aria-label="LCD Screen">
+        <div class="bezel-corner-marks" aria-hidden="true">
+          <span>SUPER SPEED LCD</span>
+          <span id="mode-indicator">A · CLASSIC RACE</span>
+        </div>
+
+        <div class="lcd-glass" id="lcd-glass">
+          <div class="lcd-glare" aria-hidden="true"></div>
+
+          <div class="lcd-main">
+            <div class="lcd-board-wrap" id="lcd-touch-zone">
+              <canvas id="lcd-canvas" width="220" height="400" aria-label="Brick Racer 11 by 20 segmented LCD display"></canvas>
+
+              <div class="lcd-overlay" id="lcd-overlay" role="dialog" aria-live="polite">
+                <div class="lcd-overlay-box" id="overlay-box">
+                  <div class="ov-kicker" id="ov-kicker">POCKET 9999</div>
+                  <h1 class="ov-title" id="ov-title">BRICK RACER</h1>
+                  <p class="ov-sub" id="ov-sub">3-LANE LCD RACING</p>
+
+                  <div class="ov-mode-row" id="ov-mode-row" role="group" aria-label="Select game mode">
+                    <button type="button" class="ov-chip is-active" data-mode="classic">A RACE</button>
+                    <button type="button" class="ov-chip" data-mode="dodger">B DODGE</button>
+                    <button type="button" class="ov-chip" data-mode="blaster">C BLAST</button>
+                  </div>
+
+                  <div class="ov-stats" id="ov-stats" hidden>
+                    <div><span>SCORE</span><strong id="ov-score">00000</strong></div>
+                    <div><span>BEST</span><strong id="ov-best">00000</strong></div>
+                  </div>
+
+                  <button type="button" class="ov-start-btn" id="btn-start">PLAY</button>
+                  <div class="ov-hint" id="ov-hint">TAP OR PRESS SPACE</div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="lcd-sidebar" aria-label="Game readout">
+              <div class="readout-block">
+                <span class="ro-label">HI-SCORE</span>
+                <div class="seg-display" id="seg-hi" data-digits="5" aria-label="High score 0"></div>
+              </div>
+
+              <div class="readout-block">
+                <span class="ro-label">SCORE</span>
+                <div class="seg-display" id="seg-score" data-digits="5" aria-label="Score 0"></div>
+              </div>
+
+              <div class="readout-row">
+                <div class="readout-block readout-half">
+                  <span class="ro-label">SPEED</span>
+                  <div class="seg-display seg-sm" id="seg-speed" data-digits="2" aria-label="Speed 1"></div>
+                </div>
+                <div class="readout-block readout-half">
+                  <span class="ro-label">LEVEL</span>
+                  <div class="seg-display seg-sm" id="seg-level" data-digits="2" aria-label="Level 1"></div>
+                </div>
+              </div>
+
+              <div class="readout-block">
+                <span class="ro-label">NEXT</span>
+                <div class="mini-matrix-wrap">
+                  <canvas id="preview-canvas" width="64" height="64" aria-label="Incoming lane warning 4 by 4 matrix"></canvas>
+                </div>
+              </div>
+
+              <div class="readout-block">
+                <span class="ro-label">LIVES</span>
+                <div class="lives-row" id="lives-row" aria-label="3 lives remaining"></div>
+              </div>
+
+              <div class="readout-block ammo-block" id="ammo-block">
+                <span class="ro-label">BLAST</span>
+                <div class="ammo-row" id="ammo-row" aria-label="Blaster charge">
+                  <span class="ammo-pip"></span>
+                  <span class="ammo-pip"></span>
+                  <span class="ammo-pip"></span>
+                </div>
+              </div>
+
+              <div class="lcd-icons" aria-hidden="true">
+                <span class="lcd-icon" id="icon-turbo">TRB</span>
+                <span class="lcd-icon" id="icon-sound" title="Sound">
+                  <svg viewBox="0 0 18 14" width="15" height="12" aria-hidden="true">
+                    <path d="M2 5h3l4-3v10L5 9H2z" fill="currentColor"></path>
+                    <path d="M12 4.2c1.1 1 1.1 4.6 0 5.6M14.4 2.4c2.1 2 2.1 7.2 0 9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path>
+                  </svg>
+                </span>
+                <span class="lcd-icon" id="icon-pause" title="Pause">
+                  <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true">
+                    <rect x="2" y="2" width="3.5" height="10" fill="currentColor"></rect>
+                    <rect x="8.5" y="2" width="3.5" height="10" fill="currentColor"></rect>
+                  </svg>
+                </span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <div class="util-row" role="group" aria-label="Handheld system buttons">
+        <button type="button" class="rubber-btn" id="btn-pause" title="Start / Pause (P or Esc)">
+          <span class="rubber-cap"></span>
+          <span class="rubber-label">S/P</span>
+        </button>
+        <button type="button" class="rubber-btn" id="btn-sound" title="Toggle Sound (M)" aria-pressed="true">
+          <span class="rubber-cap"></span>
+          <span class="rubber-label">SOUND</span>
+        </button>
+        <button type="button" class="rubber-btn" id="btn-mode" title="Switch Game Mode (G)">
+          <span class="rubber-cap"></span>
+          <span class="rubber-label">MODE</span>
+        </button>
+        <button type="button" class="rubber-btn" id="btn-reset" title="Restart (R)">
+          <span class="rubber-cap"></span>
+          <span class="rubber-label">RESET</span>
+        </button>
+        <button type="button" class="rubber-btn" id="btn-shell" title="Switch Handheld Shell Theme (T)">
+          <span class="rubber-cap"></span>
+          <span class="rubber-label">SHELL</span>
+        </button>
+      </div>
+
+      <section class="controls-deck" aria-label="Game controls">
+        <div class="steer-pad" role="group" aria-label="Steering buttons">
+          <button type="button" class="steer-btn steer-left" id="btn-left" aria-label="Steer left">
+            <span class="glyph" aria-hidden="true">&#9664;</span>
+          </button>
+          <button type="button" class="steer-btn steer-right" id="btn-right" aria-label="Steer right">
+            <span class="glyph" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+
+        <div class="deck-engraving" aria-hidden="true">
+          <div class="grill-dots">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <span class="engraved-text">SHIFT · BOOST</span>
+        </div>
+
+        <div class="action-cluster" role="group" aria-label="Action buttons">
+          <button type="button" class="aux-fire-btn" id="btn-fire" aria-label="Fire pixel bolt">
+            <span class="aux-label">FIRE</span>
+          </button>
+          <button type="button" class="big-action-btn" id="btn-action" aria-label="Turbo boost">
+            <span class="action-label" id="action-label">TURBO</span>
+            <span class="action-sub" id="action-sub">HOLD</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="key-legend" aria-hidden="true">
+        <span>&#9664;/&#9654; A/D STEER</span>
+        <span>UP/W/SPACE TURBO</span>
+        <span id="legend-fire">Z/X FIRE</span>
+        <span>P PAUSE · M SFX · R RESET</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./brick-racer.js"></script>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.protocol==='http:')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+</body>
+</html>
